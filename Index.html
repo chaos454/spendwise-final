@@ -17,8 +17,6 @@
             <a class="nav-link" href="transactions.html">⇄ Transactions</a>
             <a class="nav-link" href="analytics.html">▥ Analytics</a>
             <a class="nav-link" href="Budget.html">◎ Budget</a>
-            <a class="nav-link" href="Goals.html">◉ Goals</a>
-            <a class="nav-link" href="Reports.html">▤ Reports</a>
         </nav>
 
         <p class="tagline">Small steps.<br>Big financial goals.</p>
@@ -27,13 +25,20 @@
     <main class="main-content">
 
         <section class="header">
-            <div class="search-container">
+            <form class="search-container" action="transactions.html" method="get">
                 <span class="search-icon">⌕</span>
-                <input type="text" placeholder="Search transactions..." class="search-bar">
-            </div>
+                <input type="text" placeholder="Search transactions..." class="search-bar" name="q">
+            </form>
 
             <div class="header-right">
-                <div class="bell-icon">&#x1F514;</div>
+                <div class="bell-icon" tabindex="0">&#x1F514;
+                    <div class="notifications">
+                        <p class="notif-title">Notifications</p>
+                        <p class="notif-item">Food budget is 60% used</p>
+                        <p class="notif-item">Electricity bill paid: ₹850</p>
+                        <p class="notif-item">You're on track this month!</p>
+                    </div>
+                </div>
                 <div class="account-container">
                     <p class="account">H</p>
                 </div>
@@ -41,7 +46,7 @@
         </section>
 
         <section class="spendwise">
-            <h2>Welcome to SpendWise 👋</h2>
+            <h2 id="greeting">Welcome to SpendWise 👋</h2>
             <p>Your personal finance management tool.</p>
         </section>
 
@@ -88,10 +93,11 @@
 
                 <div class="spending-chart">
                     <div class="donut-wrapper">
-                        <canvas id="spendChart"></canvas>
+                        <div class="donut-ring"></div>
+                        <div class="donut-hole"></div>
 
                         <div class="donut-center">
-                            <h2 id="totalSpent">₹ 0</h2>
+                            <h2>₹1,200</h2>
                             <p>Total Spent</p>
                         </div>
                     </div>
@@ -159,8 +165,6 @@
 
         </section>
     </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="script.js"></script>
+    <script src="scripts.js"></script>
 </body>
 </html>

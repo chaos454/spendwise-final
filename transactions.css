@@ -1,527 +1,383 @@
+@import url("style.css");
 
-/* =================================
-   SPENDWISE COLOR PALETTE
-================================= */
+/* PAGE HEADING */
 
-:root {
-    --bg-primary: #0B0F12;
-    --bg-sidebar: #162021;
-    --bg-card: #121619;
-    --bg-card-hover: #192322;
-    --bg-active: #03432B;
-
-    --accent: #13B06B;
-    --accent-bright: #20D68A;
-    --accent-soft: #173D30;
-
-    --text-primary: #F2F5F3;
-    --text-secondary: #8A9490;
-
-    --border: #24312E;
-
-    --income: #20D68A;
-    --expense: #E5484D;
-    --warning: #F5B942;
-}
-
-/* =================================
-   GLOBAL
-================================= */
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    min-height: 100vh;
-}
-
-/* =================================
-   BACKGROUND PAGE
-================================= */
-
-.app {
+.page-heading {
     display: flex;
-    min-height: 100vh;
-    filter: blur(4px) brightness(.45);
-    pointer-events: none;
-    user-select: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
 }
 
-/* =================================
-   SIDEBAR
-================================= */
-
-.sidebar {
-    width: 230px;
-    min-width: 230px;
-    min-height: 100vh;
-    padding: 25px 16px;
-
-    display: flex;
-    flex-direction: column;
-
-    background: var(--bg-sidebar);
-    border-right: 1px solid var(--border);
+.page-heading h1 {
+    margin-top: 0;
+    font-size: 25px;
+    margin-bottom: 7px;
 }
 
-.heading {
-    color: var(--text-primary);
-    text-align: center;
-    font-size: 27px;
-    font-weight: bold;
-    margin-bottom: 55px;
-}
-
-.heading i {
-    font-style: normal;
-}
-
-.heading b {
-    color: var(--accent-bright);
-}
-
-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.nav-link {
-    display: block;
-    padding: 13px 14px;
-
+.page-heading p,
+.panel-header p {
     color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* BUTTONS */
+
+.add-button {
+    display: inline-block;
+    padding: 11px 17px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--accent-bright);
+    color: #06130D;
+    font-size: 13px;
+    font-weight: bold;
     text-decoration: none;
-
-    border-radius: 9px;
-    font-size: 14px;
-
-    transition: .25s ease;
+    cursor: pointer;
 }
 
-.nav-link:hover {
-    color: var(--text-primary);
+.add-button:hover {
+    background: var(--accent);
+}
+
+/* SUMMARY CARDS */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    padding: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.summary-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.summary-card h2 {
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.summary-card span {
+    font-size: 12px;
+}
+
+.green, .positive {
+    color: var(--accent-bright);
+}
+
+.red, .negative {
+    color: var(--expense);
+}
+
+/* TRANSACTION PANEL */
+
+.transactions-panel,
+.add-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.panel-header h2 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+/* FILTER TABS (CSS only, uses hidden radio buttons) */
+
+.filter-radio {
+    display: none;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 4px;
     background: var(--bg-card-hover);
+    border: 1px solid var(--border);
+    border-radius: 9px;
 }
 
-.nav-link.active {
+.filter-tabs label {
+    padding: 8px 14px;
+    border-radius: 7px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.filter-tabs label:hover {
+    color: var(--text-primary);
+}
+
+#f-all:checked ~ .panel-header label[for="f-all"],
+#f-income:checked ~ .panel-header label[for="f-income"],
+#f-expense:checked ~ .panel-header label[for="f-expense"] {
     background: var(--bg-active);
     color: var(--accent-bright);
     font-weight: bold;
 }
 
-.tagline {
-    margin-top: auto;
-    margin-bottom: 15px;
-    padding: 15px 10px;
-
-    color: var(--text-secondary);
-    font-size: 13px;
-    line-height: 1.7;
-
-    border-top: 1px solid var(--border);
+#f-income:checked ~ .transaction-table .expense-row {
+    display: none;
 }
 
-/* =================================
-   MAIN CONTENT
-================================= */
-
-.main {
-    flex: 1;
-    padding: 28px;
+#f-expense:checked ~ .transaction-table .income-row {
+    display: none;
 }
 
-.main h1 {
-    font-size: 22px;
-    color: var(--text-primary);
-}
+/* TABLE */
 
-.main p {
-    color: var(--text-secondary);
-    font-size: 13px;
-    margin: 4px 0 20px;
-}
-
-.row {
-    display: flex;
-    justify-content: space-between;
-    padding: 16px;
-
-    border-bottom: 1px solid var(--border);
-
-    color: var(--text-secondary);
-    font-size: 14px;
-}
-
-/* =================================
-   MODAL OVERLAY
-================================= */
-
-.overlay {
-    position: fixed;
-    inset: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 16px;
-
-    background: rgba(0, 0, 0, .55);
-
-    overflow-y: auto;
-    z-index: 10;
-}
-
-.modal {
-    position: relative;
-
+.transaction-table {
     width: 100%;
-    max-width: 780px;
+}
 
+.table-heading,
+.transaction-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-
-    background: linear-gradient(160deg, #162021, #0B0F12);
-
-    border: 1px solid var(--border);
-    border-radius: 18px;
-
-    overflow: hidden;
-
-    box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
-}
-
-/* =================================
-   WALLET ILLUSTRATION
-================================= */
-
-.art {
-    position: relative;
-
-    display: flex;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr .9fr;
     align-items: center;
-    justify-content: center;
-
-    min-height: 380px;
-
-    background: radial-gradient(
-        circle at 50% 70%,
-        #145c35 0%,
-        #0c2a1b 55%,
-        transparent 75%
-    );
+    gap: 12px;
 }
 
-.art svg {
-    width: 78%;
-    max-width: 260px;
-
-    filter: drop-shadow(
-        0 14px 22px rgba(0, 0, 0, .5)
-    );
-}
-
-.spark {
-    position: absolute;
-    color: var(--warning);
-    font-size: 18px;
-}
-
-/* =================================
-   FORM
-================================= */
-
-.form {
-    padding: 24px 26px;
-}
-
-.head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    margin-bottom: 18px;
-}
-
-.head h2 {
-    font-size: 17px;
-    font-weight: 700;
-}
-
-.close {
-    background: none;
-    border: 0;
-
-    color: var(--text-primary);
-    font-size: 22px;
-
-    cursor: pointer;
-    line-height: 1;
-    border-radius: 6px;
-}
-
-.close:hover {
-    color: var(--accent-bright);
-}
-
-/* =================================
-   EXPENSE / INCOME TABS
-================================= */
-
-.tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-
-    margin-bottom: 16px;
-}
-
-.tab {
-    padding: 9px;
-
-    border-radius: 999px;
-    border: 1px solid var(--border);
-
-    background: var(--bg-card-hover);
+.table-heading {
+    padding: 13px 10px;
     color: var(--text-secondary);
-
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-    transition: .15s;
-}
-
-.tab:hover {
-    border-color: var(--accent);
-}
-
-.tab.active {
-    background: var(--bg-active);
-    color: var(--accent-bright);
-    border-color: var(--accent);
-}
-
-/* =================================
-   FORM FIELDS
-================================= */
-
-label {
-    display: block;
-
     font-size: 12px;
-    color: var(--text-secondary);
-
-    margin: 12px 0 6px;
+    border-bottom: 1px solid var(--border);
 }
 
-.field {
-    width: 100%;
+.transaction-row {
+    padding: 15px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
 
+.transaction-row:last-child {
+    border-bottom: none;
+}
+
+.transaction-name {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 11px;
+    min-width: 0;
+}
 
+.transaction-name strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.transaction-name small {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.transaction-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 17px;
     background: var(--bg-card-hover);
+}
 
+.food { background: #173D30; }
+.travel { background: #183544; }
+.shopping { background: #3B3020; }
+.entertainment { background: #342B40; }
+.salary { background: #173D30; }
+
+.category,
+.date {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.amount {
+    margin: 0;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.money-out {
+    color: var(--expense);
+}
+
+.money-in {
+    color: var(--accent-bright);
+}
+
+.status {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.completed {
+    background: rgba(32, 214, 138, .12);
+    color: var(--accent-bright);
+}
+
+/* ADD TRANSACTION FORM */
+
+.transaction-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 43px;
+    padding: 0 13px;
     border: 1px solid var(--border);
     border-radius: 9px;
-
-    padding: 0 12px;
-
-    height: 40px;
-
+    background: var(--bg-card-hover);
     color: var(--text-primary);
+    outline: none;
     font-size: 13px;
 }
 
-.field:focus-within {
+.form-group input:focus,
+.form-group select:focus {
     border-color: var(--accent);
-
-    box-shadow:
-        0 0 0 3px rgba(19, 176, 107, .15);
 }
 
-.field input,
-.field select {
-    flex: 1;
-    min-width: 0;
-
-    background: transparent;
-    border: 0;
-    outline: 0;
-
-    color: var(--text-primary);
-    font: inherit;
-
-    height: 100%;
-}
-
-.field select option {
-    background: var(--bg-card);
-    color: var(--text-primary);
-}
-
-.field input::placeholder {
+.form-group input::placeholder {
     color: var(--text-secondary);
 }
 
-input[type="date"] {
+.form-group select option {
+    background: var(--bg-card);
+}
+
+.form-group input[type="date"] {
     color-scheme: dark;
 }
 
-.rupee {
-    color: var(--text-secondary);
-    font-weight: 600;
+.full-width {
+    grid-column: 1 / -1;
 }
 
-.error {
-    color: var(--expense);
-    font-size: 11px;
-    margin-top: 4px;
-    min-height: 14px;
-}
-
-/* =================================
-   BUTTONS
-================================= */
-
-.actions {
+.form-actions {
+    grid-column: 1 / -1;
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-
-    margin-top: 22px;
 }
 
-.btn {
-    padding: 10px 20px;
-
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: 600;
-
-    cursor: pointer;
-
+.cancel-button {
+    padding: 11px 18px;
     border: 1px solid var(--border);
-    transition: .15s;
-}
-
-.btn.cancel {
+    border-radius: 9px;
     background: var(--bg-card-hover);
     color: var(--text-primary);
+    cursor: pointer;
 }
 
-.btn.cancel:hover {
-    border-color: var(--text-secondary);
-}
+/* RESPONSIVE */
 
-.btn.add {
-    background: var(--accent-bright);
-    border-color: var(--accent-bright);
-    color: #06130D;
-}
-
-.btn.add:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-}
-
-button:focus-visible {
-    outline: 2px solid var(--accent-bright);
-    outline-offset: 2px;
-}
-
-/* =================================
-   TOAST MESSAGE
-================================= */
-
-.toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-
-    transform: translateX(-50%) translateY(20px);
-    opacity: 0;
-
-    background: var(--accent-bright);
-    color: #06130D;
-
-    padding: 10px 18px;
-    border-radius: 10px;
-
-    font-weight: 600;
-    font-size: 13px;
-
-    transition: .25s;
-    z-index: 20;
-}
-
-.toast.show {
-    opacity: 1;
-    transform: translateX(-50%);
-}
-
-/* =================================
-   MOBILE RESPONSIVENESS
-================================= */
-
-@media (max-width: 700px) {
-
-    .sidebar {
-        display: none;
+@media (max-width: 1000px) {
+    .table-heading,
+    .transaction-row {
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
     }
 
-    .modal {
+    .table-heading span:last-child,
+    .transaction-row .status {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .main-content {
+        padding: 18px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .summary-cards {
         grid-template-columns: 1fr;
     }
 
-    .art {
-        min-height: 150px;
-        order: -1;
+    .transactions-panel,
+    .add-panel {
+        padding: 15px;
     }
 
-    .art svg {
-        max-width: 130px;
+    .transaction-table {
+        overflow-x: auto;
     }
 
-    .form {
-        padding: 20px;
+    .table-heading,
+    .transaction-row {
+        min-width: 650px;
+    }
+
+    .transaction-form {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width,
+    .form-actions {
+        grid-column: 1;
     }
 }
 
 @media (max-width: 420px) {
-
-    .overlay {
-        padding: 10px;
+    .main-content {
+        padding: 14px;
     }
 
-    .form {
-        padding: 17px;
-    }
-
-    .actions {
-        gap: 8px;
-    }
-
-    .btn {
-        padding: 10px 14px;
-    }
-}
-
-/* =================================
-   REDUCED MOTION
-================================= */
-
-@media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none !important;
+    .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Budget</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="budget.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <p class="heading"><i>Spend</i><b>Wise</b></p>
+
+        <nav>
+            <a class="nav-link" href="index.html">⌂ Dashboard</a>
+            <a class="nav-link" href="transactions.html">⇄ Transactions</a>
+            <a class="nav-link" href="analytics.html">▥ Analytics</a>
+            <a class="nav-link active" href="Budget.html">◎ Budget</a>
+        </nav>
+
+        <p class="tagline">Small steps.<br>Big financial goals.</p>
+    </aside>
+
+    <main class="main-content">
+
+        <section class="header">
+            <form class="search-container" action="transactions.html" method="get">
+                <span class="search-icon">⌕</span>
+                <input type="text" placeholder="Search transactions..." class="search-bar" name="q">
+            </form>
+
+            <div class="header-right">
+                <div class="bell-icon" tabindex="0">&#x1F514;
+                    <div class="notifications">
+                        <p class="notif-title">Notifications</p>
+                        <p class="notif-item">Food budget is 60% used</p>
+                        <p class="notif-item">Electricity bill paid: ₹850</p>
+                        <p class="notif-item">You're on track this month!</p>
+                    </div>
+                </div>
+                <div class="account-container">
+                    <p class="account">H</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-title">
+            <div>
+                <h2>Budgets</h2>
+                <p>Plan your budget and stay in control.</p>
+            </div>
+
+            <div class="title-buttons">
+                <a class="create-btn" href="#create-budget">+ Create Budget</a>
+                <a class="download-btn" href="budget.csv" download>⭳</a>
+            </div>
+        </section>
+
+        <section class="budget-top">
+
+            <div class="so-icon">
+                <h3>Monthly Budget</h3>
+
+                <div class="budget-chart">
+                    <div class="budget-donut">
+                        <div class="budget-donut-inner">38%</div>
+                    </div>
+
+                    <div class="budget-numbers">
+                        <p class="budget-total">₹20,000</p>
+                        <p class="budget-line">Spent: <b>₹7,550</b></p>
+                        <p class="budget-line">Remaining: <b>₹12,450</b></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="so-icon">
+                <h3>Categories</h3>
+
+                <div class="category">
+                    <span class="category-icon">🍴</span>
+                    <div class="category-info">
+                        <p class="category-name">Food & Dining</p>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    <p class="category-percent">60%</p>
+                </div>
+
+                <div class="category">
+                    <span class="category-icon">✈</span>
+                    <div class="category-info">
+                        <p class="category-name">Travel</p>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                    <p class="category-percent">70%</p>
+                </div>
+
+                <div class="category">
+                    <span class="category-icon">🛒</span>
+                    <div class="category-info">
+                        <p class="category-name">Shopping</p>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                    <p class="category-percent">50%</p>
+                </div>
+
+                <div class="category">
+                    <span class="category-icon warning">▶</span>
+                    <div class="category-info">
+                        <p class="category-name">Entertainment</p>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 40%;"></div>
+                        </div>
+                    </div>
+                    <p class="category-percent">40%</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="insights so-icon">
+            <span class="insight-icon">💡</span>
+
+            <div class="insight-text">
+                <h3>Budget Insights</h3>
+                <p class="insight-title">You're on track!</p>
+                <p class="insight-sub">You're spending 38% of your monthly budget.</p>
+            </div>
+
+            <div class="mini-bars">
+                <span class="mini-bar b1"></span>
+                <span class="mini-bar b2"></span>
+                <span class="mini-bar b3"></span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CREATE BUDGET POPUP (opens when the URL ends with #create-budget) -->
+    <div class="modal" id="create-budget">
+        <form class="modal-box" action="Budget.html" method="get">
+            <h3>Create Budget</h3>
+
+            <label for="cat-name">Category name</label>
+            <input type="text" id="cat-name" name="category" placeholder="e.g. Groceries" required>
+
+            <label for="cat-amount">Budget amount (₹)</label>
+            <input type="number" id="cat-amount" name="amount" placeholder="e.g. 3000" required>
+
+            <div class="modal-buttons">
+                <a class="cancel-btn" href="#">Cancel</a>
+                <button type="submit" class="save-btn">Save</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

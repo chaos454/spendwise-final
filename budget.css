@@ -1,0 +1,349 @@
+/* BUDGET PAGE (uses the same colors and classes from style.css) */
+
+/* PAGE TITLE */
+
+.page-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-title h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.page-title p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 0;
+}
+
+.title-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.create-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 11px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background: var(--bg-active);
+    color: var(--accent-bright);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.create-btn:hover {
+    background: var(--accent);
+    color: var(--text-primary);
+}
+
+.download-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-card);
+    color: var(--accent-bright);
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.download-btn:hover {
+    background: var(--bg-card-hover);
+}
+
+/* TOP ROW: MONTHLY BUDGET + CATEGORIES */
+
+.budget-top {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* MONTHLY BUDGET DONUT */
+
+.budget-chart {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.budget-donut {
+    width: 170px;
+    height: 170px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    /* 38% green, rest grey */
+    background: conic-gradient(var(--accent-bright) 0% 38%, var(--border) 38% 100%);
+}
+
+.budget-donut-inner {
+    width: 125px;
+    height: 125px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: var(--bg-card);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.budget-total {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.budget-line {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.budget-line b {
+    color: var(--text-primary);
+}
+
+/* CATEGORIES */
+
+.category {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.category:last-child {
+    margin-bottom: 0;
+}
+
+.category-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+    font-size: 16px;
+}
+
+.category-icon.warning {
+    background: #3D3217;
+    color: var(--warning);
+}
+
+.category-info {
+    flex: 1;
+}
+
+.category-name {
+    color: var(--text-primary);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.bar {
+    width: 100%;
+    height: 7px;
+    border-radius: 10px;
+    background: var(--border);
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: var(--accent-bright);
+}
+
+.category-percent {
+    width: 40px;
+    text-align: right;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* BUDGET INSIGHTS */
+
+.insights {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.insight-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #3D3217;
+    font-size: 22px;
+}
+
+.insight-text {
+    flex: 1;
+}
+
+.insights h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.insight-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.insight-sub {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* small bars on the right side of insights */
+
+.mini-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.mini-bar {
+    width: 18px;
+    border-radius: 4px;
+    background: var(--accent-bright);
+}
+
+.b1 { height: 25px; }
+.b2 { height: 38px; }
+.b3 { height: 55px; }
+
+/* CREATE BUDGET POPUP (CSS only, uses :target) */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 20;
+}
+
+.modal:target {
+    display: flex;
+}
+
+.modal-box {
+    width: 340px;
+    padding: 25px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+}
+
+.modal-box h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.modal-box label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+}
+
+.modal-box input:focus {
+    border-color: var(--accent);
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.cancel-btn {
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.save-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .budget-top {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 700px) {
+    .page-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .budget-chart {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .mini-bars {
+        display: none;
+    }
+}
